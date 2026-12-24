@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little World of Zoya ♡</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0; font-family:Georgia,serif;
+ background:linear-gradient(135deg,#ffe1ed,#f4ddff,#fff0f5);
+ color:#914e70;text-align:center;
+ min-height:100vh;
+}
+main{padding:35px 20px;max-width:650px;margin:auto}
+.heart{font-size:55px;animation:pulse 1.5s infinite}
+h1{font-size:42px;margin:12px}
+p{font-size:18px;line-height:1.8}
+button{
+ border:0;border-radius:30px;padding:15px 27px;
+ background:#d96d9e;color:white;font-size:16px;
+ cursor:pointer;margin:12px;
+}
+.card{
+ background:#ffffffbd;border-radius:25px;
+ padding:25px;margin:25px 0;
+ box-shadow:0 8px 25px #bd83a522;
+}
+.hidden{display:none}
+@keyframes pulse{50%{transform:scale(1.15)}}
+</style>
+</head>
+<body>
+<main>
+<div class="heart">💗</div>
+<h1>A Little World of Zoya</h1>
+<p>Someone far away has a little surprise for you...</p>
+<button onclick="openGift()">Open Your Surprise 🎁</button>
+
+<section id="gift" class="hidden">
+<div class="card">
+<h1>Happy Birthday, Zoya! 🎂</h1>
+<p>
+Today is all about you! ✨<br>
+I just wanted to remind you how special
+you are and how lucky I am to have
+a friend like you.
+</p>
+</div>
+
+<div class="card">
+<h2>Just a few things about you ♡</h2>
+<p>🌸 Your beautiful heart</p>
+<p>✨ Your amazing personality</p>
+<p>😊 The happiness you spread</p>
+<p>💗 The wonderful friend you are</p>
+</div>
+
+<div class="card">
+<h2>A Little Message For You 💌</h2>
+<p>
+Distance may keep us apart,
+but it can never make our friendship
+less special.
+</p>
+<p>
+I hope your birthday is filled with
+happiness, laughter and beautiful memories.
+Never stop being YOU! ❤️
+</p>
+<h2>Stay happy, Zoya! 🥹</h2>
+</div>
+<p>Made with lots of friendship ♡</p>
+</section>
+</main>
+
+<script>
+function openGift(){
+ document.getElementById("gift").classList.remove("hidden");
+ document.querySelector("button").style.display="none";
+}
+</script>
+</body>
+</html>
