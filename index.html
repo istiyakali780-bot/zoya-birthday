@@ -1,344 +1,41 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Little World of Zoya 🎀</title>
-  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #ffd6e8, #e6d6ff, #ffe8f3);
-      background-size: 200% 200%;
-      animation: gradientMove 8s ease infinite;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    @keyframes gradientMove {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    /* Floating Hearts Background */
-    .floating-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-
-    .float-item {
-      position: absolute;
-      bottom: -30px;
-      font-size: 18px;
-      opacity: 0.7;
-      animation: floatUp linear infinite;
-    }
-
-    @keyframes floatUp {
-      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.8; }
-      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
-    }
-
-    /* Main Card */
-    .card {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 420px;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(10px);
-      border-radius: 26px;
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: 0 18px 40px rgba(164, 92, 168, 0.22);
-      border: 2px solid rgba(255, 255, 255, 0.9);
-    }
-
-    h1 {
-      font-family: 'Pacifico', cursive;
-      color: #c24b8a;
-      font-size: 2rem;
-      margin-bottom: 10px;
-      line-height: 1.3;
-    }
-
-    .subtitle {
-      color: #6b4b7a;
-      font-size: 0.95rem;
-      margin-bottom: 22px;
-      line-height: 1.6;
-    }
-
-    .btn {
-      background: linear-gradient(135deg, #ff7eb3, #b983ff);
-      color: white;
-      border: none;
-      padding: 14px 26px;
-      font-size: 1rem;
-      font-weight: 600;
-      border-radius: 50px;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(185, 131, 255, 0.4);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 12px 24px rgba(185, 131, 255, 0.5);
-    }
-
-    /* Hidden Surprise Section */
-    #surprise {
-      display: none;
-      animation: fadeIn 0.8s ease forwards;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(15px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .wish-box {
-      background: #fff5fa;
-      border: 1px dashed #e295c5;
-      border-radius: 18px;
-      padding: 14px 16px;
-      margin: 14px 0 20px;
-      color: #5e3c6b;
-      font-size: 0.92rem;
-      line-height: 1.65;
-    }
-
-    /* Polaroid Single Photo Slider */
-    .polaroid {
-      background: #fff;
-      padding: 12px 12px 18px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(120, 60, 130, 0.16);
-      margin-bottom: 16px;
-      transition: transform 0.3s ease;
-    }
-
-    .photo-frame {
-      width: 100%;
-      height: 300px;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #f8ecf5;
-    }
-
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: opacity 0.4s ease;
-    }
-
-    .caption {
-      margin-top: 12px;
-      font-size: 0.9rem;
-      color: #7b4e87;
-      font-weight: 500;
-      min-height: 24px;
-    }
-
-    .counter {
-      font-size: 0.78rem;
-      color: #a67db0;
-      margin-top: 4px;
-    }
-
-    .nav-btns {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .small-btn {
-      background: #f3e2ff;
-      color: #6b3f82;
-      border: none;
-      padding: 9px 18px;
-      border-radius: 30px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
-
-    .small-btn:hover {
-      background: #e5c6ff;
-      transform: scale(1.04);
-    }
-
-    .music-btn {
-      background: none;
-      border: 1px solid #d7a6e6;
-      color: #7a4b8a;
-      padding: 7px 14px;
-      border-radius: 25px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    /* Confetti */
-    .confetti {
-      position: fixed;
-      top: -12px;
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
-      z-index: 10;
-      pointer-events: none;
-      animation: fall linear forwards;
-    }
-
-    @keyframes fall {
-      to {
-        transform: translateY(105vh) rotate(720deg);
-        opacity: 0;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Background floating hearts/sparkles -->
-  <div class="floating-bg" id="floatingBg"></div>
-
-  <!-- Birthday Song (upload birthday.mp3 in same GitHub folder) -->
-  <audio id="bgMusic" loop>
-    <source src="birthday.mp3" type="audio/mpeg">
-  </audio>
-
-  <div class="card">
-    <!-- Opening Screen -->
-    <div id="intro">
-      <h1>A Little World of Zoya 🎀</h1>
-      <p class="subtitle">
-        Door rehkar bhi tumhari yaadein aur dosti hamesha sabse paas lagti hai. 
-        Tumhare special day ke liye ek chhota sa surprise hai...
-      </p>
-      <button class="btn" onclick="openSurprise()">Open Your Surprise 🎁</button>
-    </div>
-
-    <!-- Surprise Screen -->
-    <div id="surprise">
-      <h1>Happy Birthday Zoya! 🎂</h1>
-      <div class="wish-box">
-        Hamesha khush raho, muskurati raho aur tumhari har wish poori ho. 
-        Distance chahe kitna bhi ho, hamari dosti hamesha aisi hi special rahegi. 💜✨
-      </div>
-
-      <div class="polaroid">
-        <div class="photo-frame">
-          <img id="slideImg" src="zoya1.webp" alt="Zoya photo">
+<div class="gallery">
+        <!-- Photo 1 -->
+        <div class="polaroid">
+          <div class="photo-frame">
+            <img src="zoya1.webp" alt="Zoya photo 1">
+          </div>
+          <p class="caption">
+            Wherever you go, you light up everything with your positive vibes and happiness. Stay blessed always! 🌸
+          </p>
         </div>
-        <div class="caption" id="slideCaption">Sabse pyaari smile ✨</div>
-        <div class="counter" id="slideCounter">1 / 4</div>
+
+        <!-- Photo 2 -->
+        <div class="polaroid">
+          <div class="photo-frame">
+            <img src="zoya2.webp" alt="Zoya photo 2">
+          </div>
+          <p class="caption">
+            Just seeing this smile makes my day. May this smile stay with you forever! ✨
+          </p>
+        </div>
+
+        <!-- Photo 3 -->
+        <div class="polaroid">
+          <div class="photo-frame">
+            <img src="zoya3.webp" alt="Zoya photo 3">
+          </div>
+          <p class="caption">
+            May life never bring you any stress—only new happiness and success every single day. You deserve the very best! 👑
+          </p>
+        </div>
+
+        <!-- Photo 4 -->
+        <div class="polaroid">
+          <div class="photo-frame">
+            <img src="zoya4.webp" alt="Zoya photo 4">
+          </div>
+          <p class="caption">
+            Even from far away, your happiness matters the most to me. Happy Birthday, keep shining always! 💜
+          </p>
+        </div>
       </div>
-
-      <div class="nav-btns">
-        <button class="small-btn" onclick="changePhoto(-1)">⬅ Prev</button>
-        <button class="small-btn" onclick="changePhoto(1)">Next ➡</button>
-      </div>
-
-      <button class="music-btn" id="musicToggle" onclick="toggleMusic()">🔊 Pause Song</button>
-    </div>
-  </div>
-
-  <script>
-    // Photos & custom captions (aap captions apne hisaab se change kar sakte hain)
-    const photos = [
-      { src: "zoya1.webp", caption: "Sabse pyaari smile ✨" },
-      { src: "zoya2.webp", caption: "Hamesha aisi hi khush raho 🌸" },
-      { src: "zoya3.webp", caption: "Ek dum princess vibes 👑" },
-      { src: "zoya4.webp", caption: "Happy Birthday my favorite person 💜" }
-    ];
-
-    let currentIndex = 0;
-    const music = document.getElementById("bgMusic");
-    const musicToggle = document.getElementById("musicToggle");
-
-    // Floating background items
-    const floatingBg = document.getElementById("floatingBg");
-    const icons = ["💖", "✨", "🌸", "💜", "🎀"];
-    for (let i = 0; i < 18; i++) {
-      const span = document.createElement("span");
-      span.className = "float-item";
-      span.textContent = icons[Math.floor(Math.random() * icons.length)];
-      span.style.left = Math.random() * 100 + "vw";
-      span.style.animationDuration = (6 + Math.random() * 6) + "s";
-      span.style.animationDelay = Math.random() * 6 + "s";
-      floatingBg.appendChild(span);
-    }
-
-    function openSurprise() {
-      document.getElementById("intro").style.display = "none";
-      document.getElementById("surprise").style.display = "block";
-      launchConfetti();
-
-      // Play song on button click
-      music.play().catch(() => {
-        musicToggle.textContent = "🔇 Play Song";
-      });
-    }
-
-    function changePhoto(step) {
-      const img = document.getElementById("slideImg");
-      const caption = document.getElementById("slideCaption");
-      const counter = document.getElementById("slideCounter");
-
-      img.style.opacity = 0;
-      setTimeout(() => {
-        currentIndex = (currentIndex + step + photos.length) % photos.length;
-        img.src = photos[currentIndex].src;
-        caption.textContent = photos[currentIndex].caption;
-        counter.textContent = `${currentIndex + 1} / ${photos.length}`;
-        img.style.opacity = 1;
-      }, 200);
-    }
-
-    function toggleMusic() {
-      if (music.paused) {
-        music.play();
-        musicToggle.textContent = "🔊 Pause Song";
-      } else {
-        music.pause();
-        musicToggle.textContent = "🔇 Play Song";
-      }
-    }
-
-    function launchConfetti() {
-      const colors = ["#ff7eb3", "#b983ff", "#ffd166", "#ff99c8", "#a0c4ff"];
-      for (let i = 0; i < 45; i++) {
-        const piece = document.createElement("div");
-        piece.className = "confetti";
-        piece.style.left = Math.random() * 100 + "vw";
-        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        piece.style.animationDuration = (2.5 + Math.random() * 2.5) + "s";
-        document.body.appendChild(piece);
-        setTimeout(() => piece.remove(), 5000);
-      }
-    }
-  </script>
-</body>
-</html>
